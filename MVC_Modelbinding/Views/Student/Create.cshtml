@@ -1,0 +1,31 @@
+﻿@model Student
+@{
+	// Give title to the webpage on the layout page
+	ViewData["Title"] = "Create New Student";
+}
+
+<h2>Create a new student</h2>
+<form method="post">
+	<label asp-for="Name"></label>
+	<input asp-for="Name" />
+	<span asp-validation-for="Name"></span>
+	<br />
+
+	<label asp-for="Age"></label>
+	<input asp-for="Age" />
+	<span asp-validation-for="Age"></span>
+	<br />
+
+	<label asp-for="GradeYear"></label>
+	<input asp-for="GradeYear" />
+	<span asp-validation-for="GradeYear"></span>
+	<br />
+
+	<input type="submit" />
+</form>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}
